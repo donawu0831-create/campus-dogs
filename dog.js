@@ -317,55 +317,106 @@ dateSelect.addEventListener("change", (e) => {
   renderMap();
 });
 
-// 3. Sighting Report Form Submission
+// 3. Sighting Report Form Submission (使用 Web3Forms 穩定接收)
+const WEB3FORMS_ACCESS_KEY = "fc72ad93-d4f6-4131-8031-3b32fb1cdd80"; // ◄ 換成你信箱收到的 Access Key
 const sightingForm = document.getElementById("sighting-form");
 const reportFeedback = document.getElementById("report-feedback");
 
-sightingForm.addEventListener("submit", (e) => {
+sightingForm.addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  const submitBtn = sightingForm.querySelector('button[type="submit"]');
+  const originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "傳送紀錄中...";
+  }
+
   const dogVal = document.getElementById("report-dog").value;
   const [locName, xStr, yStr] = document.getElementById("report-location").value.split("|");
   const timeVal = document.getElementById("report-time").value;
   const observerVal = document.getElementById("report-observer").value.trim() || "熱心同學";
   const noteVal = document.getElementById("report-note").value.trim();
 
-  const photoMap = {
-    steak: defaultPhotoSteak,
-    qiaoqiao: defaultPhotoQiao,
-    both: defaultPhotoBoth
+  const dogNameMap = {
+    steak: "牛排 Steak",
+    qiaoqiao: "巧巧 Qhiao",
+    both: "牛排與巧巧一起出現"
   };
 
-  const newEntry = {
-    id: "user-" + Date.now(),
-    dog: dogVal,
-    title: locName,
-    time: timeVal,
-    x: Number(xStr) + (Math.floor(Math.random() * 16) - 8),
-    y: Number(yStr) + (Math.floor(Math.random() * 16) - 8),
-    verified: false,
-    weather: "即時社群回報",
-    observer: observerVal,
-    photo: photoMap[dogVal],
-    note: noteVal
-  };
+  try {
+    // 1. 傳送資料到 Web3Forms（會直接寄信到你的信箱）
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `【校犬目擊回報】${dogNameMap[dogVal] || dogVal} 出現在 ${locName}`,
+        from_name: "交清最萌情侶觀察記",
+        目擊對象: dogNameMap[dogVal] || dogVal,
+        目擊地點: locName,
+        目擊時間: timeVal,
+        回報者暱稱: observerVal,
+        現場觀察筆記: noteVal
+      })
+    });
 
-  observationData["2026-12-06"].push(newEntry);
+    const result = await response.json();
+    if (!result.success) {
+      throw new Error(result.message || "傳送失敗");
+    }
 
-  currentDate = "2026-12-06";
-  dateSelect.value = "2026-12-06";
-  renderMap();
-  updateDetailCard(newEntry);
+    // 2. 保留原本的地圖即時顯示與自動捲動互動
+    const photoMap = {
+      steak: defaultPhotoSteak,
+      qiaoqiao: defaultPhotoQiao,
+      both: defaultPhotoBoth
+    };
 
-  reportFeedback.classList.remove("hidden");
-  sightingForm.reset();
+    const newEntry = {
+      id: "user-" + Date.now(),
+      dog: dogVal,
+      title: locName,
+      time: timeVal,
+      x: Number(xStr) + (Math.floor(Math.random() * 16) - 8),
+      y: Number(yStr) + (Math.floor(Math.random() * 16) - 8),
+      verified: false,
+      weather: "即時社群回報",
+      observer: observerVal,
+      photo: photoMap[dogVal],
+      note: noteVal
+    };
 
-  setTimeout(() => {
-    document.getElementById("map").scrollIntoView({ behavior: "smooth" });
-  }, 400);
+    observationData["2026-12-06"].push(newEntry);
+
+    currentDate = "2026-12-06";
+    dateSelect.value = "2026-12-06";
+    renderMap();
+    updateDetailCard(newEntry);
+
+    reportFeedback.classList.remove("hidden");
+    sightingForm.reset();
+
+    setTimeout(() => {
+      document.getElementById("map").scrollIntoView({ behavior: "smooth" });
+    }, 400);
+  } catch (error) {
+    console.error("傳送失敗：", error);
+    alert("傳送時發生錯誤，請稍後再試一次！");
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHTML;
+    }
+  }
 });
 
 // Initial render
 renderMap();
+
 
 // 4. Hero Documentary Photo Auto-Slideshow
 const heroSlides = [
