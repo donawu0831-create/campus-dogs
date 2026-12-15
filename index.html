@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交清最萌情侶觀察記 — The Campus Dog Diaries</title>
+
+  <!-- 1. 載入外部字體與圖示 -->
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,600;0,700;1,600&family=Caveat:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Recursive:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- 2. 載入 Tailwind CSS 與自訂顏色字體設定檔 -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="dog_wordscolor.js"></script>
+
+  <!-- 3. 連結獨立的 CSS 樣式檔 -->
+  <link rel="stylesheet" href="dog.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-sans-journal antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-sm border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#hero" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md px-1 py-1">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center transition-transform duration-state-change group-hover:scale-105">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pets</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-serif-journal text-title-md text-light-primary leading-tight">交清最萌情侶觀察記</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant hidden sm:inline">NTHU × NYCU FIELD LOG</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="主要導覽" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#hero" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">首頁</a>
+          <a href="#map" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">足跡地圖</a>
+          <a href="#timeline" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">每日時間軸</a>
+          <a href="#archive" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">觀察紀錄</a>
+          <a href="#report" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit_note</span>
+            <span>目擊回報</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <nav id="mobile-menu" aria-label="行動版導覽" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#hero" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">首頁</a>
+          <a href="#map" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">足跡地圖</a>
+          <a href="#timeline" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">每日時間軸</a>
+          <a href="#archive" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">觀察紀錄</a>
+          <a href="#report" class="mobile-nav-link px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg text-center">目擊回報</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section — Introduction -->
+      <section id="hero" class="py-12 md:py-16 border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Editorial Intro -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-light-surface-variant border border-light-outline-variant">
+                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">menu_book</span>
+                <span class="font-mono text-mono-sm text-light-primary tracking-wider">CAMPUS DOG OBSERVATION</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <h1 class="font-serif-journal text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+                  交清最萌情侶觀察記
+                </h1>
+                <p class="font-serif-journal text-headline-md text-light-secondary text-balance">
+                  今天，牛排和巧巧又去哪裡了？
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm max-w-prose">
+                <p class="font-body text-body-lg text-light-on-surface text-pretty">
+                  在交大與清大校園的各個角落，嘗試用田野筆記與足跡地圖，安靜記錄兩位校園人氣王的散步路線與生活日常。
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Following the footsteps of two campus dogs, discovering their daily routines, favorite places, and the hidden life of our university campuses.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="#map" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+                  <span class="font-label text-label-lg">探索牠們的足跡</span>
+                </a>
+
+                <a href="#report" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">回報今日目擊</span>
+                </a>
+              </div>
+
+              <!-- Two Profile Cards: Steak & Qiao Qiao -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm items-stretch">
+                <!-- Steak Profile Card -->
+                <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="IMG_8352.jpg" alt="陽明交大校狗牛排 (Steak) 的紀錄肖像" class="w-16 h-16 rounded-md object-cover border border-light-outline-variant shrink-0">
+                    <div class="flex flex-col gap-0.5">
+                      <div class="flex items-center gap-gutter-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-steak-terracotta shrink-0" aria-hidden="true"></span>
+                        <h2 class="font-title text-title-md text-light-on-surface">牛排 Steak</h2>
+                      </div>
+                      <span class="font-label text-label-sm text-light-tertiary">陽明交大 · 光復校區</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">活動範圍：交清跨校巡禮型</span>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    黑白毛色，個性活潑親人。常沿交清小徑跨校拜訪清大，最愛和巧巧待在一起。
+                  </p>
+                </article>
+
+                <!-- Qiao Qiao Profile Card -->
+                <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="IMG_8353.jpg" alt="清華大學校狗巧巧 (Qhiao) 的紀錄肖像" class="w-16 h-16 rounded-md object-cover border border-light-outline-variant shrink-0">
+                    <div class="flex flex-col gap-0.5">
+                      <div class="flex items-center gap-gutter-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-qiao-blue shrink-0" aria-hidden="true"></span>
+                        <h2 class="font-title text-title-md text-light-on-surface">巧巧 Qhiao</h2>
+                      </div>
+                      <span class="font-label text-label-sm text-light-secondary">清華大學 · 校本部</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">活動範圍：小吃部遊蕩型</span>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    咖啡色毛色，個性有點高冷。經常在清大小吃部周遭出沒，和牛排的感情狀態？？
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Right Documentary Hero Photo (Auto Slideshow) -->
+              <div class="lg:col-span-6">
+                <figure id="hero-carousel" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md shadow-sm group">
+                  <div class="relative rounded-lg overflow-hidden aspect-[4/5] bg-light-surface-container">
+                    <!-- 輪播照片本體 -->
+                    <!-- 第一張 -->
+                    <img id="hero-slide-img"
+                     src="IMG_8353.jpg"
+                     alt="巧巧"
+                     class="w-full h-full object-contain bg-light-surface-container">
+
+
+
+                    <!-- 左右手動切換按鈕（滑鼠移入相片時浮現） -->
+                    <button id="hero-prev-btn" type="button" aria-label="上一張相片"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <button id="hero-next-btn" type="button" aria-label="下一張相片"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                    </button>
+
+                    <!-- 底部進度指示小圓點 -->
+                    <div id="hero-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-on-surface/40 backdrop-blur-xs">
+                    </div>
+                  </div>
+
+                  <!-- 同步更新的圖說列 -->
+                  <figcaption class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">photo_camera</span>
+                    <!-- ◀ 這裡改第 1 張照片的描述 -->
+                    <span id="hero-slide-caption" class="font-body text-body-md text-light-on-surface">要去清大體育館的路上遇到在路邊睡得很香的巧巧</span>
+                  </div>
+                  <!-- ◀ 這裡改第 1 張照片的日期 -->
+                  <span id="hero-slide-date" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026.02.28 · NTHU</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      <!-- 2. Interactive Campus Map — 校園移動地圖 -->
+      <section id="map" class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- Section Header & Controls -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tracking-wider">INTERACTIVE CAMPUS MAP</span>
+              <h2 class="font-serif-journal text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                校園移動地圖
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                橫跨清華與陽明交大的日常路徑。點擊地圖上的腳印標記，即可閱讀該地點的田野觀察紀錄與停留時間。
+              </p>
+            </div>
+
+            <!-- Filter & Date Controls -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- Dog Filter Chips -->
+              <div class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant" role="group" aria-label="篩選校犬足跡">
+                <button type="button" data-dog-filter="both" aria-pressed="true" class="map-filter-btn px-3.5 py-1.5 rounded-full font-label text-label-lg bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                  全部足跡
+                </button>
+                <button type="button" data-dog-filter="steak" aria-pressed="false" class="map-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+                  <span class="w-2.5 h-2.5 rounded-full bg-steak-terracotta" aria-hidden="true"></span>
+                  <span>牛排</span>
+                </button>
+                <button type="button" data-dog-filter="qiaoqiao" aria-pressed="false" class="map-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+                  <span class="w-2.5 h-2.5 rounded-full bg-qiao-blue" aria-hidden="true"></span>
+                  <span>巧巧</span>
+                </button>
+              </div>
+
+              <!-- Date Selector -->
+              <label class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">calendar_today</span>
+                <span class="sr-only">選擇觀察日期</span>
+                <select id="map-date-select" class="border-0 bg-transparent py-0.5 pl-1 pr-6 font-mono text-mono-sm text-light-on-surface focus:ring-0 tabular-nums">
+                  <option value="2026-12-06">2026.12.06（週日）</option>
+                  <option value="2026-12-05">2026.12.05（週六）</option>
+                  <option value="2026-12-04">2026.12.04（週五）</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Map Canvas + Info Panel Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Illustrated Interactive Map -->
+            <div class="lg:col-span-8 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+              <div class="relative w-full overflow-hidden rounded-lg border border-light-outline-variant paper-grid-bg">
+                <svg id="campus-map-svg" viewBox="0 0 880 520" class="w-full h-auto block select-none" role="img" aria-label="清華大學與陽明交通大學校園移動路線互動地圖">
+                  <rect x="0" y="0" width="880" height="520" fill="#FCF9F3" opacity="0.7"></rect>
+
+                  <!-- NTHU Zone -->
+                  <path d="M 24 32 Q 220 18 415 36 L 405 486 Q 210 498 24 478 Z" fill="#EDF2EB" stroke="#C2C8C1" stroke-width="1.5" stroke-dasharray="6 4"></path>
+                  <text x="48" y="64" fill="#193323" font-size="15" font-weight="700" font-family="Alegreya, Noto Serif TC, serif">國立清華大學 NTHU</text>
+                  <text x="48" y="84" fill="#424843" font-size="11" font-family="Source Code Pro, monospace">光復校區西側 · 湖畔與林蔭區</text>
+
+                  <!-- NYCU Zone -->
+                  <path d="M 465 36 Q 665 20 856 36 L 856 482 Q 660 496 455 484 Z" fill="#F3F0EA" stroke="#C2C8C1" stroke-width="1.5" stroke-dasharray="6 4"></path>
+                  <text x="488" y="64" fill="#193323" font-size="15" font-weight="700" font-family="Alegreya, Noto Serif TC, serif">國立陽明交通大學 NYCU</text>
+                  <text x="488" y="84" fill="#424843" font-size="11" font-family="Source Code Pro, monospace">光復校區東側 · 宿舍與圖書館</text>
+
+                  <!-- Chenggong Lake -->
+                  <path d="M 155 245 C 125 220, 140 165, 195 162 C 250 158, 282 195, 265 242 C 248 288, 185 270, 155 245 Z" fill="#C6E8F8" stroke="#5C7C8A" stroke-width="1.5" opacity="0.8"></path>
+                  <text x="202" y="216" text-anchor="middle" fill="#123441" font-size="12" font-weight="600">成功湖</text>
+
+                  <!-- Zhu Lake -->
+                  <path d="M 650 320 C 625 298, 635 260, 675 256 C 715 252, 740 282, 728 318 C 715 352, 675 342, 650 320 Z" fill="#C6E8F8" stroke="#5C7C8A" stroke-width="1.5" opacity="0.7"></path>
+                  <text x="682" y="302" text-anchor="middle" fill="#123441" font-size="12" font-weight="600">竹湖</text>
+
+                  <!-- Qing-Jiao Trail -->
+                  <path d="M 380 285 C 415 278, 445 272, 485 268" stroke="#ADABA6" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.4"></path>
+                  <path d="M 380 285 C 415 278, 445 272, 485 268" stroke="#727972" stroke-width="1.5" stroke-dasharray="4 4" fill="none"></path>
+                  <rect x="394" y="242" width="84" height="22" rx="11" fill="#FFFFFF" stroke="#C2C8C1" stroke-width="1"></rect>
+                  <text x="436" y="257" text-anchor="middle" fill="#424843" font-size="11" font-weight="600">清交小徑</text>
+
+                  <!-- Landmark Buildings -->
+                  <g fill="#FFFFFF" stroke="#ADABA6" stroke-width="1.2">
+                    <rect x="74" y="128" width="68" height="34" rx="6"></rect>
+                    <rect x="295" y="132" width="76" height="36" rx="6"></rect>
+                    <rect x="520" y="148" width="84" height="38" rx="6"></rect>
+                    <rect x="690" y="152" width="90" height="38" rx="6"></rect>
+                    <rect x="115" y="365" width="86" height="34" rx="6"></rect>
+                  </g>
+                  <g fill="#424843" font-size="11" font-weight="500">
+                    <text x="108" y="149" text-anchor="middle">Snack 街</text>
+                    <text x="333" y="154" text-anchor="middle">水木書苑</text>
+                    <text x="562" y="171" text-anchor="middle">女二舍餐廳</text>
+                    <text x="735" y="175" text-anchor="middle">浩然圖書館</text>
+                    <text x="158" y="386" text-anchor="middle">蒙民偉樓</text>
+                  </g>
+
+                  <!-- Decorative Trees -->
+                  <g fill="#617E69" opacity="0.35">
+                    <circle cx="88" cy="240" r="14"></circle>
+                    <circle cx="106" cy="252" r="10"></circle>
+                    <circle cx="348" cy="340" r="16"></circle>
+                    <circle cx="515" cy="360" r="15"></circle>
+                    <circle cx="785" cy="365" r="18"></circle>
+                    <circle cx="805" cy="348" r="12"></circle>
+                  </g>
+
+                  <!-- Dynamic Layers -->
+                  <g id="map-paths-layer"></g>
+                  <g id="map-markers-layer"></g>
+
+                  <!-- Compass Rose -->
+                  <g transform="translate(822, 462)" opacity="0.75">
+                    <circle cx="0" cy="0" r="20" fill="#FCF9F3" stroke="#727972" stroke-width="1"></circle>
+                    <path d="M 0 -14 L 4 0 L 0 14 L -4 0 Z" fill="#193323"></path>
+                    <text x="0" y="-23" text-anchor="middle" fill="#193323" font-size="10" font-weight="700">N</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Map Legend -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-6 h-1 rounded-full bg-steak-terracotta inline-block" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm text-light-on-surface">牛排路徑</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-6 h-1 rounded-full bg-qiao-blue inline-block" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm text-light-on-surface">巧巧路徑</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-3.5 h-3.5 rounded-full bg-light-primary inline-block border-2 border-light-surface-container-lowest" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm text-light-on-surface">實地驗證觀察</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-3.5 h-3.5 rounded-full bg-light-surface-container-lowest inline-block border-2 border-dashed border-light-secondary" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm text-light-on-surface">社群目擊回報</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">點擊地圖標記查看詳情</span>
+              </div>
+            </div>
+
+            <!-- Selected Marker Information Card -->
+            <aside class="lg:col-span-4 flex flex-col">
+              <article id="map-detail-card" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div class="relative">
+                    <img id="detail-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrDbpMIn6LEdBFQbXG0zFzmErpx54KpyPUgs4_S1Ort4WUvjpELzXckmpM5I7oOMOT2wMbH9ZihaJcZHPcCVd-fGhp2pu-c5NGk3fNZrMjCk0pDGo8zfHnXmuFVulOupBf-dhNXZfYBtHcy6X_sWRBr6-14CvG9ycPF-xr4AeIfHuBUC6lcocz8Q-gsYghiNgq30mLQQ2aFRpPf6OTD3w0A3VMvfpSREg_B8I5i23iKpJ3oNZ-D2lP1RTo6nHoIm" alt="水木書苑前牛排的觀察紀錄照片" class="w-full h-52 object-cover">
+                    <span id="detail-verification-badge" class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm">
+                      <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                      <span id="detail-verification-text">實地驗證觀察</span>
+                    </span>
+                  </div>
+
+                  <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-col gap-1">
+                        <div class="flex items-center gap-gutter-xs">
+                          <span id="detail-dog-dot" class="w-2.5 h-2.5 rounded-full bg-steak-terracotta"></span>
+                          <span id="detail-dog-name" class="font-label text-label-sm text-light-secondary font-semibold">牛排 Steak</span>
+                        </div>
+                        <h3 id="detail-title" class="font-serif-journal text-headline-md text-light-primary">水木書苑前階梯</h3>
+                      </div>
+                      <span id="detail-time" class="font-mono text-mono-sm px-2.5 py-1 rounded-md bg-light-surface-container text-light-on-surface tabular-nums shrink-0">14:20</span>
+                    </div>
+
+                    <p id="detail-note" class="font-body text-body-md text-light-on-surface leading-relaxed">
+                      跨過清交小徑後的第一站。牛排在書店門口蔭涼處趴臥約 25 分鐘，偶爾抬頭觀察進出書苑的學生，尾巴輕拍地面打招呼。
+                    </p>
+                  </div>
+                </div>
+
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-light-outline-variant/60 flex items-center justify-between text-light-on-surface-variant">
+                  <span id="detail-weather" class="font-mono text-mono-sm">晴朗微風 · 22°C</span>
+                  <span id="detail-observer" class="font-label text-label-sm">紀錄者：田野小隊</span>
+                </div>
+              </article>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Daily Timeline — 每日時間軸 -->
+      <section id="timeline" class="py-12 md:py-16 border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tracking-wider">DAILY FIELD TIMELINE</span>
+            <h2 class="font-serif-journal text-headline-lg-mobile md:text-headline-lg text-light-primary">
+              一日作息與相遇時刻
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              從清晨的樹蔭小憩到黃昏的跨校散步，拼湊出兩隻校犬最真實的生活節奏。
+            </p>
+          </div>
+
+          <div id="timeline-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm font-semibold text-light-primary bg-light-surface-variant px-2.5 py-1 rounded-full">08:30 AM</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-tertiary">
+                  <span class="w-2 h-2 rounded-full bg-qiao-blue"></span>巧巧
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">Snack 街早安巡邏</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                趁著早八人潮剛散去，巧巧沿著小吃街外圍慢慢散步，在木棧道旁曬清晨第一道斜陽。
+              </p>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm font-semibold text-light-primary bg-light-surface-variant px-2.5 py-1 rounded-full">11:50 AM</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="w-2 h-2 rounded-full bg-steak-terracotta"></span>牛排
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">女二舍餐廳外午休</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                午餐尖峰時段前，牛排準時出現在餐廳外圍花圃旁，熟門熟路地找好通風位置打盹。
+              </p>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm font-semibold text-light-on-primary bg-light-primary px-2.5 py-1 rounded-full">15:15 PM</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-steak-terracotta"></span>
+                  <span class="w-2 h-2 rounded-full bg-qiao-blue -ml-0.5"></span>雙犬會合
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">成功湖畔草地午後會合</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                牛排穿過清交小徑來到成功湖西側草皮，與正在乘涼的巧巧碰頭，並肩躺了將近一小時。
+              </p>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm font-semibold text-light-primary bg-light-surface-variant px-2.5 py-1 rounded-full">17:40 PM</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="w-2 h-2 rounded-full bg-steak-terracotta"></span>牛排
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">沿清交小徑返程交大</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                夕陽西下時，牛排起身晃回陽明交大浩然圖書館前廣場，結束今日的跨校拜訪行程。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Observation Archive — 觀察紀錄集 -->
+      <section id="archive" class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tracking-wider">THREADS USER OBSERVATION NOTES</span>
+            <h2 class="font-serif-journal text-headline-lg-mobile md:text-headline-lg text-light-primary">
+              網友觀察紀錄
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              透過牛派與巧巧的紛絲們在社群上的分享，更深入了解他們的生活點滴。
+            </p>
+          </div>
+
+          <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
+            <!-- 支援多張照片的直向輪播區塊（在 data-photos 填入多張照片檔名，用逗號隔開） -->
+            <div class="archive-carousel relative w-full aspect-[3/4] bg-light-surface-container overflow-hidden group"
+                 data-photos="img_1215.jpg, img_1215-2.jpg">
+              <img src="img_1215.jpg" alt="牛排在小吃部前睡覺" class="archive-slide-img w-full h-full object-cover object-center transition-opacity duration-300 opacity-100">
+
+              <!-- 左右切換按鈕 -->
+              <button type="button" aria-label="上一張相片" class="archive-prev-btn absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" aria-label="下一張相片" class="archive-next-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <!-- 底部進度小圓點 -->
+              <div class="archive-dots absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2 py-1 rounded-full bg-light-on-surface/40 backdrop-blur-xs"></div>
+            </div>
+
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between text-label-sm">
+                  <span class="font-mono text-light-secondary font-semibold">#liu_siyun_0312 · 牛排</span>
+                  <span class="font-mono text-light-on-surface-variant">2026.12.15</span>
+                </div>
+                <h3 class="font-serif-journal text-title-lg text-light-primary">昏睡牛排</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  同學下午捕捉到正在睡午覺的牛排，雖然今天的風還是涼涼的，但陽光很溫暖，感覺躺在那邊睡覺很舒服！好羨慕牛排～
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>清華大學 · 小吃部前野台</span>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
+          <!-- 支援多張照片的直向輪播區塊（在 data-photos 填入多張照片檔名，用逗號隔開） -->
+          <div class="archive-carousel relative w-full aspect-[3/4] bg-light-surface-container overflow-hidden group"
+               data-photos="img_1111-1.jpg, img_1111-2.jpg, img_1111-3.jpg, img_1111-4.jpg">
+            <img src="img_1111-1.jpg" alt="巧巧牛排夢幻聯動" class="archive-slide-img w-full h-full object-cover object-center transition-opacity duration-300 opacity-100">
+
+            <!-- 左右切換按鈕 -->
+            <button type="button" aria-label="上一張相片" class="archive-prev-btn absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" aria-label="下一張相片" class="archive-next-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <!-- 底部進度小圓點 -->
+            <div class="archive-dots absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2 py-1 rounded-full bg-light-on-surface/40 backdrop-blur-xs"></div>
+          </div>
+
+          <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between text-label-sm">
+                <span class="font-mono text-light-secondary font-semibold">#jian10122 · 巧巧＋牛排</span>
+                <span class="font-mono text-light-on-surface-variant">2026.11.11</span>
+              </div>
+              <h3 class="font-serif-journal text-title-lg text-light-primary">巧巧牛排夢幻聯動</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                好久不見的巧巧終於出現了，看的出來牛排很開心
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+              <span>清華大學 · 旺宏館側門附近</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
+        <!-- 支援多張照片的直向輪播區塊（在 data-photos 填入多張照片檔名，用逗號隔開） -->
+        <div class="archive-carousel relative w-full aspect-[3/4] bg-light-surface-container overflow-hidden group"
+             data-photos="img_11301.jpg, img_1130.jpg">
+          <img src="img_11301.jpg" alt="牛排跟巧巧聞起來是什麼味道" class="archive-slide-img w-full h-full object-cover object-center transition-opacity duration-300 opacity-100">
+
+          <!-- 左右切換按鈕 -->
+          <button type="button" aria-label="上一張相片" class="archive-prev-btn absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" aria-label="下一張相片" class="archive-next-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <!-- 底部進度小圓點 -->
+          <div class="archive-dots absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2 py-1 rounded-full bg-light-on-surface/40 backdrop-blur-xs"></div>
+        </div>
+
+        <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-label-sm">
+              <span class="font-mono text-light-secondary font-semibold">#lunarian_2_81 · 巧巧＋牛排</span>
+              <span class="font-mono text-light-on-surface-variant">2026.11.30</span>
+            </div>
+            <h3 class="font-serif-journal text-title-lg text-light-primary">牛排跟巧巧聞起來是什麼味道</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              看底下真的留言真的有人認真分析欸，好有趣！但我想應該是有種濃濃的⋯⋯狗味吧？！
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            <span>清華大學 · 小吃部前泥土地</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
+      <!-- 支援多張照片的直向輪播區塊（在 data-photos 填入多張照片檔名，用逗號隔開） -->
+      <div class="archive-carousel relative w-full aspect-[3/4] bg-light-surface-container overflow-hidden group"
+           data-photos="img_0915-1.jpg, img_0915.jpg">
+        <img src="img_0915-1.jpg" alt="他只是交大狗吃清大飯" class="archive-slide-img w-full h-full object-cover object-center transition-opacity duration-300 opacity-100">
+
+        <!-- 左右切換按鈕 -->
+        <button type="button" aria-label="上一張相片" class="archive-prev-btn absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_left</span>
+        </button>
+        <button type="button" aria-label="下一張相片" class="archive-next-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <!-- 底部進度小圓點 -->
+        <div class="archive-dots absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2 py-1 rounded-full bg-light-on-surface/40 backdrop-blur-xs"></div>
+      </div>
+
+      <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between text-label-sm">
+            <span class="font-mono text-light-secondary font-semibold">#tengannie0.0 · 牛排</span>
+            <span class="font-mono text-light-on-surface-variant">2026.09.16</span>
+          </div>
+          <h3 class="font-serif-journal text-title-lg text-light-primary">他只是交大狗吃清大飯</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            有人拍下一張牛排匆匆路過的背影，並寫下「交大學餐與清大校狗 」但牛排絕對就是交大狗！
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+          <span>陽明交通大學 · 二餐一樓</span>
+        </div>
+      </div>
+    </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Community Sighting Report — 目擊回報表單 -->
+      <section id="report" class="py-12 md:py-16">
+        <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary tracking-wider">COMMUNITY SIGHTING LOG</span>
+              <h2 class="font-serif-journal text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                今日目擊回報
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                在校園某個角落巧遇牛排或巧巧了嗎？留下時間與地點，一起更新今天的足跡地圖（請保持友善距離，不隨意餵食人類食物喔）。
+              </p>
+            </div>
+
+            <form id="sighting-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="report-dog" class="font-label text-label-lg text-light-on-surface">目擊對象</label>
+                <select id="report-dog" required class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="steak">牛排 Steak</option>
+                  <option value="qiaoqiao">巧巧 Qiao Qiao</option>
+                  <option value="both">牛排與巧巧一起出現！</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="report-location" class="font-label text-label-lg text-light-on-surface">目擊地點</label>
+                <select id="report-location" required class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="成功湖畔|210|248">清華 · 成功湖畔</option>
+                  <option value="Snack 街|115|170">清華 · Snack 街</option>
+                  <option value="水木書苑|333|176">清華 · 水木書苑</option>
+                  <option value="清交小徑|436|276">跨校 · 清交小徑</option>
+                  <option value="女二舍餐廳|562|195">陽明交大 · 女二舍餐廳</option>
+                  <option value="浩然圖書館|735|198">陽明交大 · 浩然圖書館</option>
+                  <option value="竹湖畔|682|335">陽明交大 · 竹湖畔</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="report-time" class="font-label text-label-lg text-light-on-surface">目擊時間</label>
+                <input id="report-time" type="time" value="16:30" required class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="report-observer" class="font-label text-label-lg text-light-on-surface">你的暱稱（選填）</label>
+                <input id="report-observer" type="text" placeholder="例如：資工系路人甲" class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="md:col-span-2 flex flex-col gap-1.5">
+                <label for="report-note" class="font-label text-label-lg text-light-on-surface">現場觀察筆記</label>
+                <textarea id="report-note" rows="3" required placeholder="描述牠們正在做什麼（例如：正在樹蔭下翻肚睡覺、剛走過小徑...）" class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
+              </div>
+
+              <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                <span id="report-feedback" class="font-label text-label-lg text-light-primary hidden" role="status">
+                  已成功新增至 2026.12.06 足跡地圖！
+                </span>
+                <button type="submit" class="ml-auto inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg shadow-sm">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_location_alt</span>
+                  <span>送出目擊紀錄並更新地圖</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-light-on-surface-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary" aria-hidden="true">pets</span>
+          <span class="font-serif-journal text-title-md text-light-primary">交清最萌情侶觀察記</span>
+        </div>
+        <p class="font-body text-body-md text-center sm:text-right">
+          尊重校園生命 · 遇見校犬請保持友善距離、不追逐、不隨意餵食
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- 4. 連結獨立的互動腳本檔 -->
+  <script src="dog.js"></script>
+</body>
+</html>

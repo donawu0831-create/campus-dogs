@@ -1,0 +1,41 @@
+/* 圖示字體防破版設定 */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* 自訂字體家族 */
+.font-serif-journal {
+  font-family: "Alegreya", "Noto Serif TC", serif;
+}
+
+.font-sans-journal {
+  font-family: "Recursive", "Noto Sans TC", sans-serif;
+}
+
+.font-handwriting {
+  font-family: "Caveat", "Noto Serif TC", cursive;
+}
+
+/* 田野筆記本點點網格背景 */
+.paper-grid-bg {
+  background-image: radial-gradient(rgba(25, 51, 35, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 互動地圖標記微動畫 */
+.map-marker-group {
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+.map-marker-group:hover {
+  filter: drop-shadow(0 4px 6px rgba(25, 51, 35, 0.22));
+}
