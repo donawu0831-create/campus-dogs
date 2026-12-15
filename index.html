@@ -37,7 +37,7 @@
         <nav aria-label="主要導覽" class="hidden md:flex items-center gap-gutter-lg">
           <a href="#hero" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">首頁</a>
           <a href="#map" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">足跡地圖</a>
-          <a href="#timeline" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">每日時間軸</a>
+          <a href="#timeline" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">感知紀錄</a>
           <a href="#archive" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-1">觀察紀錄</a>
           <a href="#report" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg">
             <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit_note</span>
@@ -56,7 +56,7 @@
         <div class="flex flex-col gap-gutter-sm">
           <a href="#hero" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">首頁</a>
           <a href="#map" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">足跡地圖</a>
-          <a href="#timeline" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">每日時間軸</a>
+          <a href="#timeline" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">感知紀錄</a>
           <a href="#archive" class="mobile-nav-link px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high">觀察紀錄</a>
           <a href="#report" class="mobile-nav-link px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg text-center">目擊回報</a>
         </div>
@@ -378,12 +378,12 @@
       <section id="timeline" class="py-12 md:py-16 border-b border-light-outline-variant">
         <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-mono text-mono-sm text-light-on-surface-variant tracking-wider">DAILY FIELD TIMELINE</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tracking-wider">SENSORY NOTES</span>
             <h2 class="font-serif-journal text-headline-lg-mobile md:text-headline-lg text-light-primary">
-              一日作息與相遇時刻
+              經常出沒地點感知紀錄
             </h2>
             <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              從清晨的樹蔭小憩到黃昏的跨校散步，拼湊出兩隻校犬最真實的生活節奏。
+              他們經常出沒的地點，對於同樣生活在校園的我們來說，是什麼樣的地方？
             </p>
           </div>
 
@@ -643,14 +643,24 @@
                 </select>
               </div>
 
+              <!-- 改成日期＋時間選擇器 -->
               <div class="flex flex-col gap-1.5">
-                <label for="report-time" class="font-label text-label-lg text-light-on-surface">目擊時間</label>
-                <input id="report-time" type="time" value="16:30" required class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md focus:border-light-primary focus:ring-light-primary">
+                <label for="report-datetime" class="font-label text-label-lg text-light-on-surface">目擊日期與時間</label>
+                <input id="report-datetime" type="datetime-local" required class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md focus:border-light-primary focus:ring-light-primary">
               </div>
 
               <div class="flex flex-col gap-1.5">
                 <label for="report-observer" class="font-label text-label-lg text-light-on-surface">你的暱稱（選填）</label>
                 <input id="report-observer" type="text" placeholder="例如：資工系路人甲" class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <!-- 新增照片上傳區與即時縮圖預覽 -->
+              <div class="md:col-span-2 flex flex-col gap-1.5">
+                <label for="report-photo" class="font-label text-label-lg text-light-on-surface">目擊照片（選填，建議 5MB 以內）</label>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md p-3 rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low">
+                  <input id="report-photo" type="file" accept="image/*" class="block w-full text-body-md text-light-on-surface-variant file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:font-label file:text-label-sm file:bg-light-primary file:text-light-on-primary hover:file:bg-light-primary-container file:cursor-pointer">
+                  <img id="report-photo-preview" src="" alt="上傳照片預覽" class="hidden w-20 h-20 rounded-md object-cover border border-light-outline-variant shrink-0">
+                </div>
               </div>
 
               <div class="md:col-span-2 flex flex-col gap-1.5">
@@ -660,7 +670,7 @@
 
               <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
                 <span id="report-feedback" class="font-label text-label-lg text-light-primary hidden" role="status">
-                  已成功新增至 2026.12.06 足跡地圖！
+                  已成功寄出回報並暫時更新至足跡地圖！
                 </span>
                 <button type="submit" class="ml-auto inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg shadow-sm">
                   <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_location_alt</span>

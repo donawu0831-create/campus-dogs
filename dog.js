@@ -319,8 +319,82 @@ dateSelect.addEventListener("change", (e) => {
 
 // 3. Sighting Report Form Submission (使用 Web3Forms 穩定接收)
 const WEB3FORMS_ACCESS_KEY = "fc72ad93-d4f6-4131-8031-3b32fb1cdd80"; // ◄ 換成你信箱收到的 Access Key
+const IMGBB_API_KEY = "57a6bb7a2dc6d9de30d24fc31a4b7fae";               // ◄ 換成你的 ImgBB API Key
+
 const sightingForm = document.getElementById("sighting-form");
 const reportFeedback = document.getElementById("report-feedback");
+const reportDatetimeInput = document.getElementById("report-datetime");
+const reportPhotoInput = document.getElementById("report-photo");
+const reportPhotoPreview = document.getElementById("report-photo-preview");
+
+// 自動將「目擊日期與時間」預設為當下時間
+function setDefaultDatetime() {
+  if (!reportDatetimeInput) return;
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  reportDatetimeInput.value = now.toISOString().slice(0, 16);
+}
+setDefaultDatetime();
+
+// 選擇照片時，即時顯示小縮圖預覽
+if (reportPhotoInput && reportPhotoPreview) {
+  reportPhotoInput.addEventListener("change", () => {
+    const file = reportPhotoInput.files && reportPhotoInput.files[0];
+    if (file) {
+      reportPhotoPreview.src = URL.createObjectURL(file);
+      reportPhotoPreview.classList.remove("hidden");
+    } else {
+      reportPhotoPreview.src = "";
+      reportPhotoPreview.classList.add("hidden");
+    }
+  });
+}
+
+// 輔助函式：自動壓縮手機大尺寸照片並上傳至 ImgBB 免費圖床，回傳永久圖片網址
+async function uploadPhotoToImgBB(file) {
+  // 先用 Canvas 等比例縮小至最長邊 1200px，避免手機原圖太大上傳太久
+  const compressedBlob = await new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+        const maxSide = 1200;
+        if (width > maxSide || height > maxSide) {
+          if (width > height) {
+            height = Math.round((height * maxSide) / width);
+            width = maxSide;
+          } else {
+            width = Math.round((width * maxSide) / height);
+            height = maxSide;
+          }
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.85);
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  const imgFormData = new FormData();
+  imgFormData.append("image", compressedBlob, "sighting.jpg");
+
+  const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+    method: "POST",
+    body: imgFormData
+  });
+  const data = await res.json();
+  if (!data.success) {
+    throw new Error("圖片上傳失敗：" + (data.error?.message || "未知錯誤"));
+  }
+  return data.data.url; // 回傳可直接開啟的圖片網址
+}
 
 sightingForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -329,12 +403,13 @@ sightingForm.addEventListener("submit", async (e) => {
   const originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.textContent = "傳送紀錄中...";
+    submitBtn.textContent = "傳送紀錄與照片中...";
   }
 
   const dogVal = document.getElementById("report-dog").value;
   const [locName, xStr, yStr] = document.getElementById("report-location").value.split("|");
-  const timeVal = document.getElementById("report-time").value;
+  const rawDatetime = reportDatetimeInput.value;
+  const formattedDatetime = rawDatetime.replace("T", " ").replace(/-/g, ".");
   const observerVal = document.getElementById("report-observer").value.trim() || "熱心同學";
   const noteVal = document.getElementById("report-note").value.trim();
 
@@ -345,7 +420,13 @@ sightingForm.addEventListener("submit", async (e) => {
   };
 
   try {
-    // 1. 傳送資料到 Web3Forms（會直接寄信到你的信箱）
+    // 1. 若有選擇照片，先上傳到 ImgBB 取得圖片網址（不走 Web3Forms 付費附件通道）
+    let uploadedPhotoUrl = "";
+    if (reportPhotoInput && reportPhotoInput.files && reportPhotoInput.files[0]) {
+      uploadedPhotoUrl = await uploadPhotoToImgBB(reportPhotoInput.files[0]);
+    }
+
+    // 2. 將文字與圖片網址透過 JSON 寄給 Web3Forms
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {
@@ -354,22 +435,23 @@ sightingForm.addEventListener("submit", async (e) => {
       },
       body: JSON.stringify({
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `【校犬目擊回報】${dogNameMap[dogVal] || dogVal} 出現在 ${locName}`,
+        subject: `【校犬目擊回報】${dogNameMap[dogVal] || dogVal} · ${locName} (${formattedDatetime})`,
         from_name: "交清最萌情侶觀察記",
         目擊對象: dogNameMap[dogVal] || dogVal,
         目擊地點: locName,
-        目擊時間: timeVal,
+        目擊日期與時間: formattedDatetime,
         回報者暱稱: observerVal,
-        現場觀察筆記: noteVal
+        現場觀察筆記: noteVal,
+        目擊照片網址: uploadedPhotoUrl || "未附上照片"
       })
     });
 
     const result = await response.json();
     if (!result.success) {
-      throw new Error(result.message || "傳送失敗");
+      throw new Error(result.message || "表單傳送失敗");
     }
 
-    // 2. 保留原本的地圖即時顯示與自動捲動互動
+    // 3. 同步暫時更新到網頁地圖上
     const photoMap = {
       steak: defaultPhotoSteak,
       qiaoqiao: defaultPhotoQiao,
@@ -380,13 +462,13 @@ sightingForm.addEventListener("submit", async (e) => {
       id: "user-" + Date.now(),
       dog: dogVal,
       title: locName,
-      time: timeVal,
+      time: formattedDatetime,
       x: Number(xStr) + (Math.floor(Math.random() * 16) - 8),
       y: Number(yStr) + (Math.floor(Math.random() * 16) - 8),
       verified: false,
       weather: "即時社群回報",
       observer: observerVal,
-      photo: photoMap[dogVal],
+      photo: uploadedPhotoUrl || photoMap[dogVal],
       note: noteVal
     };
 
@@ -399,13 +481,18 @@ sightingForm.addEventListener("submit", async (e) => {
 
     reportFeedback.classList.remove("hidden");
     sightingForm.reset();
+    setDefaultDatetime();
+    if (reportPhotoPreview) {
+      reportPhotoPreview.src = "";
+      reportPhotoPreview.classList.add("hidden");
+    }
 
     setTimeout(() => {
       document.getElementById("map").scrollIntoView({ behavior: "smooth" });
     }, 400);
   } catch (error) {
     console.error("傳送失敗：", error);
-    alert("傳送時發生錯誤，請稍後再試一次！");
+    alert("傳送失敗：" + error.message);
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
