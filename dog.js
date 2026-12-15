@@ -318,54 +318,135 @@ dateSelect.addEventListener("change", (e) => {
 });
 
 // 3. Sighting Report Form Submission
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwACMwzu8pgUwM__NGA1hnENVjXntN4hNEUFiHY5z-6qzfasBAo3BwVfqODWaN6ewfoMQ/exec" ◄ 記得換成你的 GAS 部署網址
 const sightingForm = document.getElementById("sighting-form");
 const reportFeedback = document.getElementById("report-feedback");
 
-sightingForm.addEventListener("submit", (e) => {
+sightingForm.addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  const submitBtn = sightingForm.querySelector('button[type="submit"]');
+  const originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "傳送紀錄中...";
+  }
+
   const dogVal = document.getElementById("report-dog").value;
   const [locName, xStr, yStr] = document.getElementById("report-location").value.split("|");
   const timeVal = document.getElementById("report-time").value;
   const observerVal = document.getElementById("report-observer").value.trim() || "熱心同學";
   const noteVal = document.getElementById("report-note").value.trim();
 
-  const photoMap = {
-    steak: defaultPhotoSteak,
-    qiaoqiao: defaultPhotoQiao,
-    both: defaultPhotoBoth
+  // 將代號轉成中文名稱，方便在 Google 試算表中直接閱讀
+  const dogNameMap = {
+    steak: "牛排",
+    qiaoqiao: "巧巧",
+    both: "牛排與巧巧"
   };
 
-  const newEntry = {
-    id: "user-" + Date.now(),
-    dog: dogVal,
-    title: locName,
+  // 若表單內有照片上傳欄位，自動壓縮並轉為 Base64
+  const fileInput = sightingForm.querySelector('input[type="file"]');
+  let photoData = { photoBase64: "", photoName: "", photoType: "" };
+  let localPhotoPreview = null;
+
+  if (fileInput && fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    photoData = await compressImageToBase64(file, 1000, 0.8);
+    localPhotoPreview = photoData.photoBase64;
+  }
+
+  const payload = {
+    dog: dogNameMap[dogVal] || dogVal,
+    location: locName,
     time: timeVal,
-    x: Number(xStr) + (Math.floor(Math.random() * 16) - 8),
-    y: Number(yStr) + (Math.floor(Math.random() * 16) - 8),
-    verified: false,
-    weather: "即時社群回報",
-    observer: observerVal,
-    photo: photoMap[dogVal],
-    note: noteVal
+    note: noteVal,
+    reporter: observerVal,
+    ...photoData
   };
 
-  observationData["2026-12-06"].push(newEntry);
+  try {
+    // 1. 傳送資料到 Google Apps Script 寫入試算表
+    await fetch(GAS_WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
 
-  currentDate = "2026-12-06";
-  dateSelect.value = "2026-12-06";
-  renderMap();
-  updateDetailCard(newEntry);
+    // 2. 保留原本的地圖即時顯示與自動捲動互動
+    const photoMap = {
+      steak: defaultPhotoSteak,
+      qiaoqiao: defaultPhotoQiao,
+      both: defaultPhotoBoth
+    };
 
-  reportFeedback.classList.remove("hidden");
-  sightingForm.reset();
+    const newEntry = {
+      id: "user-" + Date.now(),
+      dog: dogVal,
+      title: locName,
+      time: timeVal,
+      x: Number(xStr) + (Math.floor(Math.random() * 16) - 8),
+      y: Number(yStr) + (Math.floor(Math.random() * 16) - 8),
+      verified: false,
+      weather: "即時社群回報",
+      observer: observerVal,
+      photo: localPhotoPreview || photoMap[dogVal],
+      note: noteVal
+    };
 
-  setTimeout(() => {
-    document.getElementById("map").scrollIntoView({ behavior: "smooth" });
-  }, 400);
+    observationData["2026-12-06"].push(newEntry);
+
+    currentDate = "2026-12-06";
+    dateSelect.value = "2026-12-06";
+    renderMap();
+    updateDetailCard(newEntry);
+
+    reportFeedback.classList.remove("hidden");
+    sightingForm.reset();
+
+    setTimeout(() => {
+      document.getElementById("map").scrollIntoView({ behavior: "smooth" });
+    }, 400);
+  } catch (error) {
+    console.error("傳送失敗：", error);
+    alert("傳送時發生網路錯誤，請稍後再試一次！");
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHTML;
+    }
+  }
 });
 
-// Initial render
-renderMap();
+// 輔助函式：將上傳的照片等比例縮小並轉成 Base64
+function compressImageToBase64(file, maxWidth, quality) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve({
+          photoBase64: canvas.toDataURL("image/jpeg", quality),
+          photoName: file.name,
+          photoType: "image/jpeg"
+        });
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 // 4. Hero Documentary Photo Auto-Slideshow
 const heroSlides = [
