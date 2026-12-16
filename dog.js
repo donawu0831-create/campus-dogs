@@ -22,109 +22,58 @@ const defaultPhotoQiao = "https://lh3.googleusercontent.com/aida/ALJJyrCozw3qXDG
 const defaultPhotoBoth = "https://lh3.googleusercontent.com/aida/ALJJyrC2tnq9M8-EwJwxKqSLNFOFUtRSTzwMb9kHFLVgeRadudD5HVGfmtRr444PBzjJM5NSJbg41xCVmLZCXSinCjn2Qy5ouSA8euYUJZXUCo7Lwqt2mqyNbwevNhmKQjvFhr6I9aVy8D8Arf3ucI_1JbiJm6Z-Y8i37VY4vSbjycWBHxvH0_Zd66uuInuYbrbgNZBnexJhz18o1EJQq4ds3py668_Z8w9Jsi0f2m2Zw7xardQVYPHczEH3bAvGdCY";
 
 const observationData = {
-  "2026-12-06": [
+  "2026-12-15": [
     {
-      id: "m1",
+      id: "m15",
       dog: "steak",
-      title: "浩然圖書館前廣場",
-      time: "10:15",
-      x: 735,
-      y: 205,
-      verified: true,
-      weather: "晴朗微風 · 21°C",
-      observer: "田野小隊",
-      photo: defaultPhotoSteak,
-      note: "早晨在浩然圖書館前階梯曬太陽，看著準備進館自習的同學搖尾巴。"
-    },
-    {
-      id: "m2",
-      dog: "steak",
-      title: "女二舍餐廳外花圃",
-      time: "12:00",
-      x: 562,
-      y: 200,
-      verified: true,
+      title: "清大野台",
+      time: "16:38",
+      x: 241,
+      y: 234,
+      verified: false,
       weather: "晴時多雲 · 23°C",
-      observer: "交大觀察員",
-      photo: defaultPhotoSteak,
-      note: "午餐時間固定巡點，安靜趴在樹蔭下休息，完全不打擾用餐人潮。"
+      observer: "熱心同學",
+      photo: "https://i.ibb.co/LDgMD1rc/sighting.jpg",
+      note: "吃晚餐的排😍"
     },
-    {
-      id: "m3",
-      dog: "steak",
-      title: "水木書苑前階梯",
-      time: "14:20",
-      x: 333,
-      y: 180,
-      verified: true,
-      weather: "晴朗微風 · 22°C",
-      observer: "田野小隊",
-      photo: defaultPhotoSteak,
-      note: "跨過清交小徑後的第一站。牛排在書店門口蔭涼處趴臥約 25 分鐘，偶爾抬頭觀察進出書苑的學生。"
-    },
-    {
-      id: "m4",
-      dog: "qiaoqiao",
-      title: "Snack 街木棧道旁",
-      time: "09:10",
-      x: 112,
-      y: 175,
-      verified: true,
-      weather: "晨光微涼 · 19°C",
-      observer: "清華小隊",
-      photo: defaultPhotoQiao,
-      note: "早八過後的寧靜時光，巧巧在樹影下伸了個大懶腰，隨後往湖畔方向移動。"
-    },
-    {
-      id: "m5",
-      dog: "qiaoqiao",
-      title: "成功湖西側草坪",
-      time: "15:15",
-      x: 215,
-      y: 268,
-      verified: true,
-      weather: "午後暖陽 · 22°C",
-      observer: "田野小隊",
-      photo: defaultPhotoBoth,
-      note: "牛排與巧巧今日的會合點！兩隻校犬並肩躺在湖畔草地上享受午後陽光。"
-    }
   ],
+
   "2026-12-05": [
     {
       id: "m6",
       dog: "steak",
-      title: "清交小徑中段",
+      title: "小木屋鬆餅",
       time: "13:40",
-      x: 436,
-      y: 274,
+      x: 234,
+      y: 710,
       verified: false,
       weather: "多雲 · 20°C",
       observer: "路過研究生",
       photo: defaultPhotoSteak,
-      note: "正不疾不徐地從交大往清大方向散步，沿途停下來嗅聞路邊落葉。"
+      note: "下午茶時段在小木屋鬆餅店外乘涼，吸引不少買鬆餅的同學駐足拍照。"
     },
     {
       id: "m7",
       dog: "qiaoqiao",
-      title: "蒙民偉樓前草地",
+      title: "清大圖書館",
       time: "15:50",
-      x: 165,
-      y: 350,
+      x: 294,
+      y: 138,
       verified: true,
       weather: "微風 · 19°C",
       observer: "清華小隊",
       photo: defaultPhotoQiao,
-      note: "社團活動時間，巧巧在草地邊緣安靜旁聽吉他社練唱。"
+      note: "巧巧散步到圖書館與大草坪一帶，在林蔭步道邊安靜趴著休息。"
     }
   ],
   "2026-12-04": [
     {
       id: "m8",
       dog: "steak",
-      title: "竹湖環湖步道",
+      title: "竹湖畔",
       time: "11:10",
-      x: 682,
-      y: 342,
+      x: 502,
+      y: 670,
       verified: true,
       weather: "晴朗 · 21°C",
       observer: "交大觀察員",
@@ -134,21 +83,21 @@ const observationData = {
     {
       id: "m9",
       dog: "qiaoqiao",
-      title: "成功湖畔柳樹下",
+      title: "風雲樓",
       time: "14:05",
-      x: 235,
-      y: 252,
+      x: 380,
+      y: 345,
       verified: false,
       weather: "晴朗 · 22°C",
       observer: "材料系同學",
       photo: defaultPhotoQiao,
-      note: "吹著湖風午睡中，睡姿非常放鬆。"
+      note: "吹著微風午睡中，睡姿非常放鬆。"
     }
   ]
 };
 
 let currentDogFilter = "both";
-let currentDate = "2026-12-06";
+let currentDate = "2026-12-15";
 
 const pathsLayer = document.getElementById("map-paths-layer");
 const markersLayer = document.getElementById("map-markers-layer");
@@ -472,10 +421,11 @@ sightingForm.addEventListener("submit", async (e) => {
       note: noteVal
     };
 
-    observationData["2026-12-06"].push(newEntry);
+    if (!observationData[currentDate]) {
+      observationData[currentDate] = [];
+    }
+    observationData[currentDate].push(newEntry);
 
-    currentDate = "2026-12-06";
-    dateSelect.value = "2026-12-06";
     renderMap();
     updateDetailCard(newEntry);
 
