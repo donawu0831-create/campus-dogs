@@ -229,16 +229,16 @@
                 <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">calendar_today</span>
                 <span class="sr-only">選擇觀察日期</span>
                 <select id="map-date-select" class="border-0 bg-transparent py-0.5 pl-1 pr-6 font-mono text-mono-sm text-light-on-surface focus:ring-0 tabular-nums">
-                  <option value="2026-12-06">2026.12.17（週四）</option>
-                  <option value="2026-12-05">2026.12.16（週三）</option>
-                  <option value="2026-12-04">2026.12.15（週二）</option>
+                  <option value="2026-12-17">2026.12.17（週四）</option>
+                  <option value="2026-12-16">2026.12.16（週三）</option>
+                  <option value="2026-12-15">2026.12.15（週二）</option>
                 </select>
               </label>
             </div>
           </div>
 
           <!-- Map Canvas + Info Panel Grid -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
             <!-- Illustrated Interactive Map -->
             <div class="lg:col-span-8 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
@@ -362,10 +362,10 @@
 
             <!-- Selected Marker Information Card -->
             <aside class="lg:col-span-4 flex flex-col">
-              <article id="map-detail-card" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between">
+              <article id="map-detail-card" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between">
                 <div>
-                  <div class="relative">
-                    <img id="detail-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrDbpMIn6LEdBFQbXG0zFzmErpx54KpyPUgs4_S1Ort4WUvjpELzXckmpM5I7oOMOT2wMbH9ZihaJcZHPcCVd-fGhp2pu-c5NGk3fNZrMjCk0pDGo8zfHnXmuFVulOupBf-dhNXZfYBtHcy6X_sWRBr6-14CvG9ycPF-xr4AeIfHuBUC6lcocz8Q-gsYghiNgq30mLQQ2aFRpPf6OTD3w0A3VMvfpSREg_B8I5i23iKpJ3oNZ-D2lP1RTo6nHoIm" alt="水木書苑前牛排的觀察紀錄照片" class="w-full h-52 object-cover">
+                  <div class="relative bg-light-surface-container">
+                      <img id="detail-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrDbpMIn6LEdBFQbXG0zFzmErpx54KpyPUgs4_S1Ort4WUvjpELzXckmpM5I7oOMOT2wMbH9ZihaJcZHPcCVd-fGhp2pu-c5NGk3fNZrMjCk0pDGo8zfHnXmuFVulOupBf-dhNXZfYBtHcy6X_sWRBr6-14CvG9ycPF-xr4AeIfHuBUC6lcocz8Q-gsYghiNgq30mLQQ2aFRpPf6OTD3w0A3VMvfpSREg_B8I5i23iKpJ3oNZ-D2lP1RTo6nHoIm" alt="水木書苑前牛排的觀察紀錄照片" class="w-full h-72 lg:h-96 object-contain">
                     <span id="detail-verification-badge" class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm">
                       <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
                       <span id="detail-verification-text">實地驗證觀察</span>
@@ -422,9 +422,9 @@
                   <span class="w-2 h-2 rounded-full bg-qiao-blue"></span>巧巧
                 </span>
               </div>
-              <h3 class="font-title text-title-md text-light-on-surface">Snack 街早安巡邏</h3>
+              <h3 class="font-title text-title-md text-light-on-surface">小吃部早安巡邏</h3>
               <p class="font-body text-body-md text-light-on-surface-variant">
-                趁著早八人潮剛散去，巧巧沿著小吃街外圍慢慢散步，在木棧道旁曬清晨第一道斜陽。
+                趁著早八人潮剛散去，巧巧沿著小吃部外圍慢慢散步，在野台上曬清晨第一道斜陽。
               </p>
             </div>
 
@@ -629,6 +629,42 @@
         </div>
       </div>
     </article>
+
+    <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
+    <!-- 支援多張照片的直向輪播區塊（在 data-photos 填入多張照片檔名，用逗號隔開） -->
+    <div class="archive-carousel relative w-full aspect-[3/4] bg-light-surface-container overflow-hidden group"
+         data-photos="img_113001.jpg, img_113030.jpg">
+      <img src="img_113030.jpg" alt="巧就這樣吵醒牛排強制愛" class="archive-slide-img w-full h-full object-cover object-center transition-opacity duration-300 opacity-100">
+
+      <!-- 左右切換按鈕 -->
+      <button type="button" aria-label="上一張相片" class="archive-prev-btn absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_left</span>
+      </button>
+      <button type="button" aria-label="下一張相片" class="archive-next-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-light-surface/85 text-light-primary border border-light-outline-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-light-surface shadow-sm">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+      </button>
+
+      <!-- 底部進度小圓點 -->
+      <div class="archive-dots absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2 py-1 rounded-full bg-light-on-surface/40 backdrop-blur-xs"></div>
+    </div>
+
+    <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between text-label-sm">
+          <span class="font-mono text-light-secondary font-semibold">#liu_siyun_0312 · 牛排+巧巧</span>
+          <span class="font-mono text-light-on-surface-variant">2026.11.30</span>
+        </div>
+        <h3 class="font-serif-journal text-title-lg text-light-primary">巧就這樣吵醒牛排強制愛</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          最喜歡看相親相愛的牛巧了❤️
+        </p>
+      </div>
+      <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+        <span>清華大學 · 野台</span>
+      </div>
+    </div>
+  </article>
           </div>
         </div>
       </section>
@@ -660,16 +696,16 @@
               <div class="flex flex-col gap-1.5">
                 <label for="report-location" class="font-label text-label-lg text-light-on-surface">目擊地點</label>
                 <select id="report-location" required class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
-                  <option value="清大圖書館|294|138">清華 · 國立清華大學圖書館</option>
-                  <option value="大草坪|485|135">清華 · 大草坪</option>
-                  <option value="成功湖畔|470|245">清華 · 成功湖</option>
-                  <option value="清大小吃部|100|224">清華 · 國立清華大學小吃部</option>
-                  <option value="清大野台|241|234">清華 · 清大野台</option>
-                  <option value="水木餐廳|193|328">清華 · 水木餐廳</option>
-                  <option value="風雲樓|380|345">清華 · 國立清華大學風雲樓</option>
+                  <option value="清大圖書館|294|138">清大 · 圖書館</option>
+                  <option value="大草坪|485|135">清大 · 大草坪</option>
+                  <option value="成功湖畔|470|245">清大 · 成功湖</option>
+                  <option value="清大小吃部|100|224">清大 · 小吃部</option>
+                  <option value="清大野台|241|234">清大 · 小吃部前野台</option>
+                  <option value="水木餐廳|193|328">清大 · 水木餐廳</option>
+                  <option value="風雲樓|380|345">清大 · 風雲樓</option>
                   <option value="清交小徑|322|455">跨校 · 交清小徑</option>
-                  <option value="交大第二餐廳|173|580">陽明交大 · 國立陽明交通大學第二餐廳</option>
-                  <option value="小木屋鬆餅 交大店|234|710">陽明交大 · 小木屋鬆餅 交大店</option>
+                  <option value="交大第二餐廳|173|580">陽明交大 · 第二餐廳</option>
+                  <option value="小木屋鬆餅 交大店|234|710">陽明交大 · 小木屋鬆餅</option>
                   <option value="竹湖畔|502|670">陽明交大 · 竹湖</option>
                   <option value="其他">其他（可在筆記中備注）</option>
                 </select>

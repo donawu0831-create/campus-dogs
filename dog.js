@@ -27,30 +27,30 @@ const observationData = {
       id: "m15",
       dog: "steak",
       title: "清大野台",
-      time: "16:38",
+      time: "2026-12-15 16:38",
       x: 241,
       y: 234,
       verified: false,
-      weather: "晴時多雲 · 23°C",
+      weather: "晴時多雲 · 20°C",
       observer: "熱心同學",
       photo: "https://i.ibb.co/LDgMD1rc/sighting.jpg",
       note: "吃晚餐的排😍"
     },
   ],
 
-  "2026-12-05": [
+  "2026-12-16": [
     {
       id: "m6",
       dog: "steak",
-      title: "小木屋鬆餅",
-      time: "13:40",
-      x: 234,
-      y: 710,
+      title: "清大小吃部",
+      time: "12:11",
+      x: 100,
+      y: 224,
       verified: false,
-      weather: "多雲 · 20°C",
-      observer: "路過研究生",
-      photo: defaultPhotoSteak,
-      note: "下午茶時段在小木屋鬆餅店外乘涼，吸引不少買鬆餅的同學駐足拍照。"
+      weather: "多雲 · 22°C",
+      observer: "熱心同學",
+      photo: "https://i.ibb.co/r2JpnH1W/sighting.jpg",
+      note: "在睡覺的排～"
     },
     {
       id: "m7",
