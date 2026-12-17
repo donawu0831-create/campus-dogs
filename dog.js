@@ -242,7 +242,9 @@ dateSelect.addEventListener("change", (e) => {
 
 // 3. Sighting Report Form Submission (使用 Web3Forms 穩定接收)
 const WEB3FORMS_ACCESS_KEY = "fc72ad93-d4f6-4131-8031-3b32fb1cdd80"; // ◄ 換成你信箱收到的 Access Key
-const IMGBB_API_KEY = "57a6bb7a2dc6d9de30d24fc31a4b7fae";               // ◄ 換成你的 ImgBB API Key
+const CLOUDINARY_CLOUD_NAME = "uspx01dn";         // ◄ 貼上你的 Cloud Name
+const CLOUDINARY_UPLOAD_PRESET = "Schooldogs";   // ◄ 貼上你剛建立的 preset 名稱 (例如 dog_sighting)             // ◄ 換成你的 ImgBB API Key
+
 
 const sightingForm = document.getElementById("sighting-form");
 const reportFeedback = document.getElementById("report-feedback");
@@ -273,9 +275,9 @@ if (reportPhotoInput && reportPhotoPreview) {
   });
 }
 
-// 輔助函式：自動壓縮手機大尺寸照片並上傳至 ImgBB 免費圖床，回傳永久圖片網址
-async function uploadPhotoToImgBB(file) {
-  // 先用 Canvas 等比例縮小至最長邊 1200px，避免手機原圖太大上傳太久
+// 輔助函式：自動壓縮手機大尺寸照片並上傳至 Cloudinary，回傳永久圖片網址
+async function uploadPhotoToCloudinary(file) {
+  // 先用 Canvas 等比例縮小至最長邊 1200px
   const compressedBlob = await new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = (event) => {
@@ -305,18 +307,19 @@ async function uploadPhotoToImgBB(file) {
     reader.readAsDataURL(file);
   });
 
-  const imgFormData = new FormData();
-  imgFormData.append("image", compressedBlob, "sighting.jpg");
+  const formData = new FormData();
+  formData.append("file", compressedBlob, "sighting.jpg");
+  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
 
-  const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
     method: "POST",
-    body: imgFormData
+    body: formData
   });
   const data = await res.json();
-  if (!data.success) {
+  if (!res.ok || !data.secure_url) {
     throw new Error("圖片上傳失敗：" + (data.error?.message || "未知錯誤"));
   }
-  return data.data.url; // 回傳可直接開啟的圖片網址
+  return data.secure_url; // 回傳可直接開啟的 HTTPS 圖片網址
 }
 
 sightingForm.addEventListener("submit", async (e) => {
@@ -343,10 +346,15 @@ sightingForm.addEventListener("submit", async (e) => {
   };
 
   try {
-    // 1. 若有選擇照片，先上傳到 ImgBB 取得圖片網址（不走 Web3Forms 付費附件通道）
+    // 1. 若有選擇照片，先上傳到 Cloudinary 取得圖片網址（失敗也不阻擋文字回報）
     let uploadedPhotoUrl = "";
     if (reportPhotoInput && reportPhotoInput.files && reportPhotoInput.files[0]) {
-      uploadedPhotoUrl = await uploadPhotoToImgBB(reportPhotoInput.files[0]);
+      try {
+        uploadedPhotoUrl = await uploadPhotoToCloudinary(reportPhotoInput.files[0]);
+      } catch (imgErr) {
+        console.warn("圖片上傳失敗，改以純文字送出：", imgErr);
+        uploadedPhotoUrl = "（本次照片未能成功上傳）";
+      }
     }
 
     // 2. 將文字與圖片網址透過 JSON 寄給 Web3Forms
