@@ -51,53 +51,27 @@ const observationData = {
       observer: "熱心同學",
       photo: "https://i.ibb.co/r2JpnH1W/sighting.jpg",
       note: "在睡覺的排～"
-    },
-    {
-      id: "m7",
-      dog: "qiaoqiao",
-      title: "清大圖書館",
-      time: "15:50",
-      x: 294,
-      y: 138,
-      verified: true,
-      weather: "微風 · 19°C",
-      observer: "清華小隊",
-      photo: defaultPhotoQiao,
-      note: "巧巧散步到圖書館與大草坪一帶，在林蔭步道邊安靜趴著休息。"
     }
   ],
-  "2026-12-04": [
+  "2026-12-17": [
     {
       id: "m8",
-      dog: "steak",
-      title: "竹湖畔",
-      time: "11:10",
-      x: 502,
-      y: 670,
-      verified: true,
-      weather: "晴朗 · 21°C",
-      observer: "交大觀察員",
-      photo: defaultPhotoSteak,
-      note: "沿著竹湖邊緣散步一圈，在涼亭旁小憩片刻。"
-    },
-    {
-      id: "m9",
       dog: "qiaoqiao",
-      title: "風雲樓",
-      time: "14:05",
-      x: 380,
-      y: 345,
-      verified: false,
-      weather: "晴朗 · 22°C",
-      observer: "材料系同學",
-      photo: defaultPhotoQiao,
-      note: "吹著微風午睡中，睡姿非常放鬆。"
+      title: "水木餐廳",
+      time: "14:43",
+      x: 193,
+      y: 328,
+      verified: true,
+      weather: "雨天 · 21°C",
+      observer: "交大觀察員",
+      photo: "IMG_9275.jpg",
+      note: "好久不見的巧巧～聽說他在養傷中，祝他早日康復！"
     }
   ]
 };
 
 let currentDogFilter = "both";
-let currentDate = "2026-12-15";
+let currentDate = "2026-12-17";
 
 const pathsLayer = document.getElementById("map-paths-layer");
 const markersLayer = document.getElementById("map-markers-layer");

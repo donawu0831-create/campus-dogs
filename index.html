@@ -401,7 +401,7 @@
         </div>
       </section>
 
-      <!-- 3. Daily Timeline — 每日時間軸 -->
+      <!-- 3. 感知紀錄 -->
       <section id="timeline" class="py-12 md:py-16 border-b border-light-outline-variant">
         <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-gutter-xs">
@@ -410,64 +410,137 @@
               經常出沒地點感知紀錄
             </h2>
             <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              他們經常出沒的地點，對於同樣生活在校園的我們來說，是什麼樣的地方？
+              他們經常出沒的地點，是個什麼樣的地方呢？
             </p>
           </div>
 
           <div id="timeline-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
             <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-mono-sm font-semibold text-light-primary bg-light-surface-variant px-2.5 py-1 rounded-full">08:30 AM</span>
-                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-tertiary">
-                  <span class="w-2 h-2 rounded-full bg-qiao-blue"></span>巧巧
-                </span>
-              </div>
-              <h3 class="font-title text-title-md text-light-on-surface">小吃部早安巡邏</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant">
-                趁著早八人潮剛散去，巧巧沿著小吃部外圍慢慢散步，在野台上曬清晨第一道斜陽。
-              </p>
-            </div>
-
-            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-mono-sm font-semibold text-light-primary bg-light-surface-variant px-2.5 py-1 rounded-full">11:50 AM</span>
+                <span class="font-mono text-mono-sm font-semibold text-light-primary bg-light-surface-variant px-2.5 py-1 rounded-full">清大·小吃部</span>
                 <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
                   <span class="w-2 h-2 rounded-full bg-steak-terracotta"></span>牛排
                 </span>
               </div>
-              <h3 class="font-title text-title-md text-light-on-surface">女二舍餐廳外午休</h3>
+              <h3 class="font-title text-title-md text-light-on-surface">小吃部日常巡邏</h3>
               <p class="font-body text-body-md text-light-on-surface-variant">
-                午餐尖峰時段前，牛排準時出現在餐廳外圍花圃旁，熟門熟路地找好通風位置打盹。
+                牛排經常在晚餐時間出現在小吃部。這裡總是人來人往，環境熱鬧又吵雜，各種食物的氣味交雜在一起，但他似乎一點也不受影響，總能自在地找到一個舒服的角落，安心趴下休息。
               </p>
+
+              <!-- 新增的危險係數星星 -->
+              <div class="flex items-center justify-between rounded-md bg-light-surface-container px-3 py-1.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant font-medium">危險係數</span>
+                <div class="flex items-center gap-0.5 text-amber-500" aria-label="危險係數 1 顆星（滿分 5 顆星）">
+                  <span class="text-base leading-none">★★</span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                </div>
+              </div>
+              <!-- 新增的雙圖並排區塊 -->
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div class="rounded-md overflow-hidden bg-light-surface-container">
+                  <img src="img_food.jpg" alt="小吃部巡邏 1" class="w-full h-48 object-contain">
+                </div>
+                <div class="rounded-md overflow-hidden bg-light-surface-container">
+                  <img src="IMG_9276.jpg" alt="小吃部巡邏 2" class="w-full h-48 object-contain">
+                </div>
+              </div>
+            </div>
+
             </div>
 
             <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-mono-sm font-semibold text-light-on-primary bg-light-primary px-2.5 py-1 rounded-full">15:15 PM</span>
+                <span class="font-mono text-mono-sm font-semibold text-light-primary bg-light-surface-variant px-2.5 py-1 rounded-full">清大・十字路口</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-tertiary">
+                  <span class="w-2 h-2 rounded-full bg-qiao-blue"></span>巧巧
+                </span>
+
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">會過馬路的聰明狗</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                雖然有紅路燈，但車流量大的尖峰時段，還是好危險啊！
+              </p>
+              <!-- 新增的危險係數星星 -->
+              <div class="flex items-center justify-between rounded-md bg-light-surface-container px-3 py-1.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant font-medium">危險係數</span>
+                <div class="flex items-center gap-0.5 text-amber-500" aria-label="危險係數 1 顆星（滿分 5 顆星）">
+                  <span class="text-base leading-none">★★★★</span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                </div>
+              </div>
+              <!-- 新增的雙圖並排區塊 -->
+              <div class="mt-1 grid grid-cols-1 gap-1">
+                <div class="rounded-md overflow-hidden bg-light-surface-container flex justify-center items-center">
+                  <img src="IMG_9278.jpg" alt="過馬路 1" class="w-50 h-50 object-contain">
+                </div>
+
+            </div>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm font-semibold text-light-on-primary bg-light-primary px-2.5 py-1 rounded-full">清大・野台</span>
                 <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary font-semibold">
                   <span class="w-2 h-2 rounded-full bg-steak-terracotta"></span>
                   <span class="w-2 h-2 rounded-full bg-qiao-blue -ml-0.5"></span>雙犬會合
                 </span>
               </div>
-              <h3 class="font-title text-title-md text-light-on-surface">成功湖畔草地午後會合</h3>
+              <h3 class="font-title text-title-md text-light-on-surface">中午高效小睡時間</h3>
               <p class="font-body text-body-md text-light-on-surface-variant">
-                牛排穿過清交小徑來到成功湖西側草皮，與正在乘涼的巧巧碰頭，並肩躺了將近一小時。
+                小吃部正前方的野台，地勢平坦又空曠，周圍幾乎沒有遮蔽物。天氣好的時候，陽光剛剛好，是個非常適合曬太陽、悠閒午睡的好地方。
               </p>
-            </div>
-
-            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-mono-sm font-semibold text-light-primary bg-light-surface-variant px-2.5 py-1 rounded-full">17:40 PM</span>
-                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
-                  <span class="w-2 h-2 rounded-full bg-steak-terracotta"></span>牛排
-                </span>
+              <!-- 新增的危險係數星星 -->
+              <div class="flex items-center justify-between rounded-md bg-light-surface-container px-3 py-1.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant font-medium">危險係數</span>
+                <div class="flex items-center gap-0.5 text-amber-500" aria-label="危險係數 1 顆星（滿分 5 顆星）">
+                  <span class="text-base leading-none"></span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                  <span class="text-base leading-none text-light-outline-variant">★</span>
+                </div>
               </div>
-              <h3 class="font-title text-title-md text-light-on-surface">沿清交小徑返程交大</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant">
-                夕陽西下時，牛排起身晃回陽明交大浩然圖書館前廣場，結束今日的跨校拜訪行程。
-              </p>
+              <!-- 新增的雙圖並排區塊 -->
+              <div class="mt-1 grid grid-cols-1 gap-1">
+                <div class="rounded-md overflow-hidden bg-light-surface-container flex justify-center items-center">
+                  <img src="IMG_9277.jpg" alt="野台午睡 1" class="w-50 h-50 object-contain">
+                </div>
+
             </div>
           </div>
+
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm font-semibold text-light-on-primary bg-light-primary px-2.5 py-1 rounded-full">交清小徑</span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary font-semibold">
+                <span class="w-2 h-2 rounded-full bg-steak-terracotta"></span>
+                <span class="w-2 h-2 rounded-full bg-qiao-blue -ml-0.5"></span>雙犬會合
+              </span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">偶爾去隔壁巡邏一下</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              牛排雖然是交大的校狗，卻總是更喜歡待在清大。偶爾才會沿著交清小徑跨校回到交大巡邏一下。這裡的道路比較狹窄，平時也有不少腳踏車經過，對牛排來說多少還是有些危險，經過時得多留意一下！
+            </p>
+            <!-- 新增的危險係數星星 -->
+            <div class="flex items-center justify-between rounded-md bg-light-surface-container px-3 py-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant font-medium">危險係數</span>
+              <div class="flex items-center gap-0.5 text-amber-500" aria-label="危險係數 1 顆星（滿分 5 顆星）">
+                <span class="text-base leading-none">★★★</span>
+                <span class="text-base leading-none text-light-outline-variant">★</span>
+                <span class="text-base leading-none text-light-outline-variant">★</span>
+              </div>
+            </div>
+            <!-- 新增的雙圖並排區塊 -->
+            <div class="mt-1 grid grid-cols-1 gap-1">
+              <div class="rounded-md overflow-hidden bg-light-surface-container flex justify-center items-center">
+                <img src="IMG_9273.jpg" alt="交清小徑 1" class="w-50 h-50 object-contain">
+              </div>
+
+          </div>
+        </div>
         </div>
       </section>
 
